@@ -28,6 +28,8 @@ api.SendAsync(new ServerboundMessage("myplugin.myaction", new ObjectNodeBuilder(
 );
 ```
 
+To send a message from the proxy to a spigot instance, use `SpigotServer#SendUnidented`. See the `SpigotServer` page for details.
+
 ### SendSync
 `public ServerboundMessage.Response SendSync(ServerboundMessage msg, long timeout)`
 
