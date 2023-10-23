@@ -17,7 +17,7 @@ YukiMessengerAPI api = plugin.GetApi();
 api.SendAsync(new ServerboundMessage("myplugin.myaction", new ObjectNodeBuilder()
     .put("uuid", player,getUniqueId().toString())
     .put("anotherValue", 2)
-    .finish, response -> {
+    .finish()), response -> {
 
         if (!repsonse.processed) {
             // either the message did not reach the server, or there was an error on the server whilst processing it.
