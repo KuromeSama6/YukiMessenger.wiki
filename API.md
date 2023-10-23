@@ -27,3 +27,36 @@ api.SendAsync(new ServerboundMessage("myplugin.myaction", new ObjectNodeBuilder(
     }
 );
 ```
+
+### SendSync
+`public ServerboundMessage.Response SendSync(ServerboundMessage msg, long timeout)`
+
+The blocking implementation of `SendAsync`. This returns the `ServerboundMessage.Response` directly.
+
+A timeout must be specified in **milliseconds**. If the request times out, a response with the `processed` field set to `false` will be returned.
+
+### SubscribeServerbound
+`public void SubscribeServerbound(String action, Consumer<InboundMessage> callback)`
+
+**Proxy only**. This listens for a specific action from spigot instances, and takes a callback when a request with that action is received. For a request to be processed, the `action` parameter in `SubscribeServerbound` must match the `action` paramter when constructing `ServerboundMessage`.
+
+See the **Types** section for an explanation on `InboundMessage`.
+
+Example:
+```java
+YukiMessengerAPI api = plugin.GetApi();
+api.SubscribeServerbound("myplugin.myaction", msg -> {
+    getLogger().info("Message from " + msg.data.get("uuid").textValue()); // msg.data is a JsonNode in Jackson Databind
+    // This part sends a response to that request. You'll understand it after reading the explanation on InboundMessage.
+    msg.Squawk(new ObjectNodeBuilder().put("code", 1).finish());
+});
+```
+
+### SubscribeClientbound
+`public void SubscribeClientbound(String action, Consumer<JsonNode> callback)`
+
+**Spigot only**. This listens for a specific action from the proxy, and takes a callback when a request with that action is received. For a request to be processed, the `action` parameter in `SubscribeClientbound` must match the `action` paramter when calling `SpigotServer#SendUnidented`.
+
+The receiving Spigot server **cannot** respond to a message sent from the server.
+
+See the **Types** section for an explanation on `SpigotServer`.
