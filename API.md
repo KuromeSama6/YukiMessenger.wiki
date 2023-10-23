@@ -60,3 +60,15 @@ api.SubscribeServerbound("myplugin.myaction", msg -> {
 The receiving Spigot server **cannot** respond to a message sent from the server.
 
 See the **Types** section for an explanation on `SpigotServer`.
+
+### GetServer
+`public SpigotServer GetServer(Predicate<SpigotServer> pred)`
+
+`public SpigotServer GetServer(String name)`
+
+Gets a `SpigotServer` instance that matches the predicate/name.
+
+### GetAllServers
+`public List<SpigotServer> GetAllServers()`
+
+Gets a list of all connected spigot instances, represented by `SpigotServer`s.
