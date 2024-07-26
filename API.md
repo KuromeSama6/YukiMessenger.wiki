@@ -1,9 +1,13 @@
+## Note: Section Outdated
+This section is outdated as of the newest release (1.1.0), and is under rework.
+
 ## API Object
-Ideally, all API calls should be made through the `YukiMessengerAPI` object. The API object can be acquired by calling `YukiMessenger#GetApi()` on the plugin instance. For example:
+All API calls should be made through the `IYukiMessengerApi` interface. To acquire an API object, do as follows:
 ```java
-YukiMessenger plugin = (YukiMessenger) Bukkit.getServer().getPluginManager().getPlugin("YukiMessenger");
-YukiMessengerAPI api = plugin.GetApi();
+IYukiMessengerApi api = IYukiMessengerApi.Get();
+api.... // your API Calls
 ```
+Simple as that.
 
 ## Methods
 ### SendAsync
